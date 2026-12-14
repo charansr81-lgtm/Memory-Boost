@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Memory Boost – Brain Training</title>
+<meta name="claude:search" content="Memory Boost is a brain-training website with eight memory games for children and senior citizens. Players register, pick a colourful kids or high-contrast senior dashboard, play games, and track points and progress charts. Similar to Lumosity-style memory apps.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff0f8;--bg2:#e6e3ff;--card:#fff;--ink:#241b4d;--pri:#6d3fe8;--pri2:#d62a82;--ok:#1a8f60;--bad:#d93a3f;--mut:#5d5784;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#17132e;--bg2:#241a4a;--card:#2a2452;--ink:#f2efff;--mut:#b9b3dd;--pri:#9b7bff;--pri2:#ff7ab8}}
+*,*::before,*::after{box-sizing:inherit}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;font-family:"Nunito","Segoe UI",system-ui,sans-serif;background:linear-gradient(160deg,var(--bg),var(--bg2)) fixed;color:var(--ink);font-size:17px;line-height:1.45}
+body.senior{font-size:21px;--bg:#fffdf2;--bg2:#fffdf2;--card:#fff;--ink:#0a0a0a;--pri:#0b3d91;--pri2:#0b3d91;--mut:#222;--ok:#0b6b3a;--bad:#a30d11}
+body.senior .card{border:3px solid #0b3d91;box-shadow:none}body.senior .btn{min-height:64px;font-size:1.1em}body.senior *{animation:none!important;transition:none!important}
+main{max-width:1000px;margin:0 auto;padding:16px}h1,h2{margin:.2em 0 .4em}.mut{color:var(--mut)}
+.card{background:var(--card);border-radius:24px;padding:20px;margin:14px 0;box-shadow:0 6px 24px #4b2fa022}
+.btn{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;border:2px solid transparent;border-radius:16px;padding:10px 20px;font:inherit;font-weight:800;cursor:pointer;min-height:48px;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}.btn.ghost{background:transparent;color:var(--pri);border-color:var(--pri)}.btn.block{width:100%}
+a{color:var(--pri);font-weight:700}input:not([type=radio]):not([type=checkbox]){width:100%;font:inherit;padding:12px 14px;border-radius:14px;border:2px solid var(--mut);background:var(--card);color:var(--ink);margin:4px 0 12px}
+label{font-weight:700;display:block}.auth{max-width:440px;margin:24px auto;text-align:center}.auth label{text-align:left}
+.logo{font-size:3rem;width:84px;height:84px;margin:0 auto 6px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(135deg,var(--pri),var(--pri2))}
+.opt{display:flex!important;gap:10px;align-items:center;border:2px solid var(--mut);border-radius:14px;padding:12px;margin:8px 0;cursor:pointer}.opt input{width:22px;height:22px}
+.msg{color:var(--bad);font-weight:700;min-height:1.4em;margin-bottom:8px}
+.nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;max-width:1000px;margin:0 auto;padding:12px 16px}.nav nav{display:flex;gap:8px;flex-wrap:wrap}.brand{text-decoration:none;font-size:1.3em;font-weight:800;color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}.stat{background:var(--bg);border-radius:16px;padding:12px;text-align:center;font-weight:700}.stat b{display:block;font-size:1.8em;color:var(--pri)}
+.seg{display:flex;gap:8px;flex-wrap:wrap}.chk{display:flex;gap:10px;align-items:center;margin-top:12px}.chk input{width:24px;height:24px;margin:0}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.gcard{background:var(--card);border:3px solid transparent;border-radius:22px;padding:16px;font:inherit;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;gap:4px;align-items:center;text-align:center;box-shadow:0 6px 20px #4b2fa026;transition:transform .15s}
+.gcard:hover{transform:translateY(-4px);border-color:var(--pri)}.gi{font-size:2.6rem}body.senior .games{grid-template-columns:1fr}body.senior .gcard{flex-direction:row;gap:16px;border:3px solid #0b3d91;text-align:left;font-size:1em;box-shadow:none}
+.badges{display:flex;gap:8px;flex-wrap:wrap}.badge{padding:8px 12px;border-radius:999px;background:var(--bg);font-weight:700}.badge.off{opacity:.4;filter:grayscale(1)}
+.row{display:flex;gap:10px;align-items:center;margin:8px 0}.row span{flex:0 0 46%}.meter{flex:1;height:14px;background:#8884;border-radius:9px;overflow:hidden}.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--pri),var(--pri2))}
+.chart{display:flex;align-items:flex-end;gap:6px;height:200px;padding-top:1.6em}.bar{flex:1;background:linear-gradient(var(--pri2),var(--pri));border-radius:8px 8px 0 0;min-height:4px;position:relative}.bar span{position:absolute;top:-1.4em;width:100%;text-align:center;font-size:.8em;font-weight:700}
+.grid{display:grid;gap:10px;margin:12px 0}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.tile{font-size:clamp(1.5rem,7vw,2.4rem);aspect-ratio:1;border-radius:16px;border:3px solid var(--mut);background:var(--card);color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:4px;font-family:inherit;transition:transform .12s}
+div.tile{cursor:default}.tile.wd{font-size:clamp(.95rem,3.6vw,1.2rem);aspect-ratio:auto;padding:16px 4px;font-weight:800}.tile.up{border-color:var(--pri);background:#8b6bff22}.tile.sel{border-color:var(--pri);background:#8b6bff44}.tile.ok{border-color:var(--ok);background:#1a8f6033}.tile.bad{border-color:var(--bad);background:#d93a3f33}.tile:disabled{opacity:1;color:var(--ink)}
+.pad{aspect-ratio:1.4;border-radius:22px;border:0;color:#fff;text-shadow:0 1px 3px #000c;font:inherit;font-weight:800;font-size:1.1em;cursor:pointer;opacity:.6;transition:all .15s}.pad.lit,.pad:active:not(:disabled){opacity:1;transform:scale(1.05);filter:brightness(1.3)}
+.big{font-size:2.2em;letter-spacing:.15em;font-weight:800;text-align:center;margin:.3em 0}input.big{letter-spacing:.3em}
+.fb{padding:12px;border-radius:16px;font-weight:800;margin:10px 0;text-align:center}.fb.g{background:#1a8f6026;border:2px solid var(--ok)}.fb.b{background:#d93a3f26;border:2px solid var(--bad)}
+.ctl{display:flex;gap:10px;flex-wrap:wrap}.ins{font-size:1.1em;background:var(--bg);padding:12px 16px;border-radius:16px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#241b4d;color:#fff;padding:12px 20px;border-radius:14px;max-width:90%;z-index:9;font-weight:700;text-align:center}
+.overflow{overflow-x:auto}
+</style></head><body><div id="app"></div>
+<script>
+/* ===== Storage (localStorage with in-memory fallback) ===== */
+const mem={};const S={get(k){try{const v=localStorage.getItem(k);if(v!==null)return JSON.parse(v)}catch(e){}return mem[k]??null},set(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const users=()=>S.get('mb_users')||[],me=()=>users().find(x=>x.email===S.get('mb_cur'));
+const save=u=>S.set('mb_users',users().map(x=>x.email===u.email?u:x));
+/* ===== Helpers ===== */
+const $=s=>document.querySelector(s),app=document.getElementById('app'),sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),sh=a=>[...a].sort(()=>Math.random()-.5),pick=(a,n)=>sh(a).slice(0,n);
+const EM=['🍎','🐶','🚗','⭐','🌸','🎈','🐱','🍌','⚽','🏠','🎸','🦋','🍕','🌙','🐟','🎁','🚀','🍇','🐼','🌈'];
+const WORDS=['apple','river','chair','garden','window','candle','bridge','pencil','orange','forest','button','basket','mirror','castle','rocket','violin','pillow','ladder','cheese','island','blanket','lantern'];
+const LV=['','Easy','Medium','Hard'];let tok=0;
+function toast(t){const d=document.createElement('div');d.className='toast';d.setAttribute('role','status');d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),3500)}
+function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=.85;speechSynthesis.speak(u)}catch(e){toast('Audio is not supported on this device.')}}
+const fb=(m,g)=>{const e=$('#fb');if(e)e.innerHTML=`<div class="fb ${g?'g':'b'}">${m}</div>`};
+const ready=(A,h)=>new Promise(r=>{A.innerHTML=h+'<p><button class="btn" id="rd">I’m ready ▶</button></p>';$('#rd').onclick=r});
+/* ===== Router ===== */
+function go(v,a){tok++;try{speechSynthesis.cancel()}catch(e){}const u=me();if(!u&&v!='login'&&v!='reg')v='login';document.body.className=u?u.group:'';
+const V={login:loginV,reg:regV,dash:()=>dashV(u),game:()=>gameV(u,a),prog:()=>progV(u)};app.innerHTML=V[v]();scrollTo(0,0);if(v=='game')initGame(a,u)}
+const nav=u=>`<header class="nav"><a class="brand" href="#" onclick="go('dash');return false">🧠 Memory Boost</a><nav><button class="btn ghost" onclick="go('dash')">🏠 Home</button><button class="btn ghost" onclick="go('prog')">📈 Progress</button><button class="btn ghost" onclick="logout()">Log out</button></nav></header>`;
+function logout(){S.set('mb_cur',null);go('login')}
+/* ===== Login / Register ===== */
+const loginV=()=>`<main><form class="card auth" onsubmit="doLogin();return false"><div class="logo">🧠</div><h1>MEMORY BOOST</h1><p class="mut">Brain Training & Memory Development</p><h2>Welcome to Memory Boost!</h2>
+<label for="u">Email or username</label><input id="u" autocomplete="username"><label for="p">Password</label><input id="p" type="password" autocomplete="current-password"><div class="msg" id="msg" role="alert"></div>
+<button class="btn block" type="submit">Log in</button><p><a href="#" onclick="forgot();return false">Forgot password?</a></p><p>New here? <a href="#" onclick="go('reg');return false">Create account</a></p>
+<hr><p class="mut">Just exploring? Try a demo account:</p><div class="ctl" style="justify-content:center"><button type="button" class="btn ghost" onclick="demo('kid')">🧒 Child demo</button><button type="button" class="btn ghost" onclick="demo('senior')">🧓 Senior demo</button></div></form></main>`;
+function forgot(){toast('Demo only: a reset link would be emailed to you (no email is actually sent).')}
+function doLogin(){const i=$('#u').value.trim().toLowerCase(),p=$('#p').value,u=users().find(x=>(x.email===i||x.name.toLowerCase()===i)&&x.pw===p);
+if(!u){$('#msg').textContent='We could not find that account. Check your details or create an account.';return}S.set('mb_cur',u.email);go('dash')}
+const regV=()=>`<main><form class="card auth" onsubmit="doReg();return false"><div class="logo">🧠</div><h1>Create your account</h1>
+<label for="n">Full name</label><input id="n" autocomplete="name"><label for="e">Email address</label><input id="e" type="email" autocomplete="email"><label for="p">Password</label><input id="p" type="password" autocomplete="new-password">
+<label>Age group</label><label class="opt"><input type="radio" name="g" value="kid" checked> 🧒 Children (6–15 years)</label><label class="opt"><input type="radio" name="g" value="senior"> 🧓 Senior Citizens (60+ years)</label>
+<div class="msg" id="msg" role="alert"></div><button class="btn block" type="submit">Create account</button><p>Already registered? <a href="#" onclick="go('login');return false">Back to login</a></p></form></main>`;
+function doReg(){const n=$('#n').value.trim(),e=$('#e').value.trim().toLowerCase(),p=$('#p').value,g=document.querySelector('[name=g]:checked').value,m=t=>{$('#msg').textContent=t};
+if(!n||!/\S+@\S+\.\S+/.test(e)||p.length<4)return m('Please enter your name, a valid email and a password (at least 4 characters).');
+if(users().some(x=>x.email===e))return m('That email is already registered. Please log in.');
+S.set('mb_users',[...users(),{name:n,email:e,pw:p,group:g,level:g=='senior'?1:2,audio:false,plays:[],points:0}]);S.set('mb_cur',e);toast('Account created! 🎉');go('dash')}
+function demo(g){const e='demo-'+g+'@memoryboost.app';if(!users().some(x=>x.email===e)){const ids=Object.keys(G),plays=[62,48,75,81,70,92,66].map((s,i)=>({g:ids[i],s,t:Date.now()-(7-i)*864e5,l:g=='kid'?2:1}));
+S.set('mb_users',[...users(),{name:g=='kid'?'Demo Kid':'Demo Senior',email:e,pw:'demo',group:g,level:g=='kid'?2:1,audio:false,plays:plays,points:plays.reduce((a,p)=>a+p.s,0)}])}S.set('mb_cur',e);go('dash')}
+/* ===== Dashboard ===== */
+const best=(u,id)=>Math.max(0,...u.plays.filter(x=>x.g===id).map(x=>x.s));
+const daily=()=>Object.keys(G)[Math.floor(Date.now()/864e5)%8];
+function dashV(u){const s=u.group=='senior',pl=u.plays,d=daily(),tried=new Set(pl.map(x=>x.g)).size,mx=Math.max(0,...pl.map(x=>x.s)),today=u.dd===new Date().toDateString();
+const bd=[['🌱','First game',pl.length>=1],['🎯','5 games',pl.length>=5],['⭐','100 points',u.points>=100],['🏆','500 points',u.points>=500],['🧩','Tried all 8',tried>=8],['🔥','Score 90+',mx>=90]];
+return nav(u)+`<main><section class="card"><h1>${s?'Good day':'Hi'}, ${esc(u.name.split(' ')[0])}! ${s?'':'🎉'}</h1><p>${s?'Choose a game below. Take your time.':'Ready to boost your brain today?'}</p>
+<div class="stats"><div class="stat"><b>${u.points}</b>Points</div><div class="stat"><b>${pl.length}</b>Games played</div><div class="stat"><b>${1+Math.floor(u.points/200)}</b>Level</div></div></section>
+<section class="card"><h2>Difficulty</h2><div class="seg">${[1,2,3].map(i=>`<button class="btn ${u.level==i?'':'ghost'}" aria-pressed="${u.level==i}" onclick="setLevel(${i})">${LV[i]}</button>`).join('')}</div>
+<label class="chk"><input type="checkbox" ${u.audio?'checked':''} onchange="setAudio(this.checked)"> 🔊 Read game instructions aloud</label></section>
+<section class="card"><h2>${s?'Today’s suggested game':'⚡ Daily challenge'}</h2><p>${G[d].i} <b>${G[d].n}</b> — ${today?'✅ Completed today!':'finish it today for +50 bonus points!'}</p><button class="btn" onclick="go('game','${d}')">${today?'Play again':'Start challenge'}</button></section>
+<h2>🎮 Memory games</h2><div class="games">${Object.keys(G).map(id=>`<button class="gcard" onclick="go('game','${id}')"><span class="gi">${G[id].i}</span><span><b>${G[id].n}</b><br><small>Best score: ${best(u,id)}</small></span></button>`).join('')}</div>
+<section class="card"><h2>${s?'Your progress':'🏅 Achievements & game progress'}</h2><div class="row"><span>Games explored</span><div class="meter"><i style="width:${tried/8*100}%"></i></div><b>${tried}/8</b></div>
+<div class="badges">${bd.map(b=>`<span class="badge ${b[2]?'':'off'}">${b[0]} ${b[1]}</span>`).join('')}</div><p><button class="btn ghost" onclick="go('prog')">See full progress</button></p></section></main>`}
+function setLevel(n){const u=me();u.level=n;save(u);go('dash')}function setAudio(c){const u=me();u.audio=c;save(u);if(c)speak('Audio instructions are on.')}
+/* ===== Progress ===== */
+function progV(u){const p=u.plays,last=p.slice(-10),mx=Math.max(0,...p.map(x=>x.s));
+return nav(u)+`<main><h1>📈 My Progress</h1><div class="stats"><div class="stat"><b>${p.length}</b>Total games played</div><div class="stat"><b>${u.points}</b>Total points</div><div class="stat"><b>${mx}</b>Best score</div></div>
+<section class="card"><h2>Recent scores</h2>${p.length?`<div class="chart">${last.map(x=>`<div class="bar" title="${G[x.g].n}" style="height:${Math.max(x.s,3)}%"><span>${x.s}</span></div>`).join('')}</div><p class="mut">Your last ${last.length} games (oldest → newest)</p>`:'<p>No games yet. Play one to see your chart!</p><button class="btn" onclick="go(\'dash\')">Play a game</button>'}</section>
+<section class="card"><h2>Best scores</h2>${Object.keys(G).map(id=>`<div class="row"><span>${G[id].i} ${G[id].n}</span><div class="meter"><i style="width:${best(u,id)}%"></i></div><b>${best(u,id)}</b></div>`).join('')}</section>
+<section class="card"><h2>Recent activity</h2>${p.length?p.slice(-8).reverse().map(x=>`<p>${G[x.g].i} <b>${G[x.g].n}</b> — ${x.s} pts · ${LV[x.l]||''} · ${new Date(x.t).toLocaleDateString()}</p>`).join(''):'<p class="mut">Nothing yet.</p>'}</section></main>`}
+/* ===== Game shell ===== */
+function gameV(u,id){const g=G[id];return nav(u)+`<main><section class="card"><h1>${g.i} ${g.n}</h1><p class="ins"><b>How to play:</b> ${g.d}</p><p class="mut">Difficulty: <b>${LV[u.level]}</b> (change it on the dashboard)</p>
+<div class="ctl"><button class="btn" id="st">▶ Start</button><button class="btn ghost" onclick="speak(G['${id}'].n+'. '+G['${id}'].d)">🔊 Read instructions</button><button class="btn ghost" onclick="go('dash')">⬅ Back to dashboard</button></div></section>
+<section class="card"><div id="area" aria-live="polite"><p class="mut">Press <b>Start</b> when you are ready.</p></div><div id="fb" role="status"></div></section></main>`}
+function initGame(id,u){$('#st').onclick=()=>start(id);if(u.audio)speak(G[id].n+'. '+G[id].d)}
+function start(id){const u=me(),t=++tok;$('#fb').innerHTML='';$('#st').textContent='↻ Restart';const A=$('#area');A.innerHTML='';G[id].f(A,u.level,(s,m)=>finish(id,s,m,t),()=>t===tok)}
+function finish(id,s,m,t){if(t!==tok)return;tok++;const u=me(),day=new Date().toDateString();let b=0;if(id===daily()&&u.dd!==day){b=50;u.dd=day}
+u.plays.push({g:id,s,t:Date.now(),l:u.level});u.points+=s+b;save(u);const p=s>=80?'🏆 Excellent!':s>=50?'👏 Well done!':'💪 Good try — practice makes perfect!';
+$('#fb').innerHTML=`<div class="fb ${s>=50?'g':'b'}"><div style="font-size:1.4em">${p}</div>${m}<br>Score: <b>${s}</b>/100 · +${s+b} points${b?' (includes +50 daily bonus!)':''}</div>`;$('#st').textContent='↻ Play again';if(u.audio)speak(p+' Your score is '+s)}
+/* ===== The 8 games: f(area, level 1-3, done(score,msg), stillActive) ===== */
+async function cards(A,L,done,ok){const n=[3,6,8][L-1],set=pick(EM,n),d=sh([...set,...set]);let first=null,lock=false,mv=0,found=0;
+A.innerHTML=`<div class="grid ${n==3?'g3':'g4'}">${d.map(()=>'<button class="tile">❓</button>').join('')}</div><p>Moves: <b id="mv">0</b></p>`;
+[...A.querySelectorAll('.tile')].forEach((b,i)=>b.onclick=async()=>{if(lock||b.disabled||b===first)return;b.textContent=d[i];b.classList.add('up');if(!first){first=b;return}
+mv++;$('#mv').textContent=mv;if(first.textContent===b.textContent){found++;[first,b].forEach(x=>{x.disabled=true;x.classList.remove('up');x.classList.add('ok')});first=null;fb('✅ It’s a match!',1);if(found==n)done(Math.max(10,100-(mv-n)*6),`All pairs found in ${mv} moves!`)}
+else{lock=true;fb('❌ Not a match — try again',0);const f=first;first=null;await sleep(900);if(!ok())return;f.textContent=b.textContent='❓';f.classList.remove('up');b.classList.remove('up');lock=false}})}
+async function numseq(A,L,done,ok){let sc=0;for(let r=0;r<3;r++){const n=3+L+r,s=Array.from({length:n},()=>Math.floor(Math.random()*10)).join('');A.innerHTML=`<p>Round ${r+1}/3 — remember this number:</p><div class="big">${s}</div>`;await sleep(700*n+1500);if(!ok())return;
+const v=await new Promise(res=>{A.innerHTML='<p>Type the number you saw:</p><input id="ans" class="big" inputmode="numeric" autocomplete="off" aria-label="Your answer"><p><button class="btn" id="chk">Check</button></p>';const i=$('#ans'),g=()=>res(i.value.replace(/\D/g,''));i.focus();$('#chk').onclick=g;i.onkeydown=e=>{if(e.key=='Enter')g()}});
+if(!ok())return;if(v===s){sc+=34;fb('✅ Correct!',1)}else fb(`❌ Not quite — the number was ${s}`,0);await sleep(1400);if(!ok())return}done(Math.min(100,sc),`You got ${Math.round(sc/34)} of 3 rounds right.`)}
+async function recall(A,L,done,ok,pool,w){const n=2+2*L,seen=pick(pool,n),it=x=>`<${w?'div':'div'} class="tile ${w?'wd':''}">${x}</div>`;
+await ready(A,`<p>Remember these ${n} ${w?'words':'pictures'}:</p><div class="grid g4">${seen.map(it).join('')}</div>`);if(!ok())return;
+const ch=sh([...seen,...pick(pool.filter(x=>!seen.includes(x)),n)]);A.innerHTML=`<p>Tap every ${w?'word':'picture'} you saw:</p><div class="grid g4">${ch.map(x=>`<button class="tile ${w?'wd':''}">${x}</button>`).join('')}</div><p><button class="btn" id="chk">Check answers</button></p>`;
+const bs=[...A.querySelectorAll('.tile')];bs.forEach(b=>b.onclick=()=>b.classList.toggle('sel'));
+$('#chk').onclick=()=>{let c=0,x=0;bs.forEach(b=>{const s=b.classList.contains('sel'),r=seen.includes(b.textContent);if(s&&r)c++;if(s&&!r)x++;b.disabled=true;b.classList.remove('sel');if(r)b.classList.add('ok');else if(s)b.classList.add('bad')});
+fb(c==n&&!x?'✅ Perfect memory!':`You found ${c} of ${n} (${x} wrong). Green = correct ones.`,c>=x+n/2);done(Math.max(0,Math.round((c-x)/n*100)),`You found ${c} of ${n} with ${x} wrong pick${x==1?'':'s'}.`)}}
+const pics=(A,L,d,o)=>recall(A,L,d,o,EM,0),words=(A,L,d,o)=>recall(A,L,d,o,WORDS,1);
+async function colours(A,L,done,ok){const C=['#d93a3f','#1a8f60','#2f6bff','#c98600'],N=['Red','Green','Blue','Yellow'],T=[4,6,8][L-1];
+A.innerHTML=`<p id="sp" class="big" style="font-size:1.3em;letter-spacing:0"></p><div class="grid g2">${C.map((c,i)=>`<button class="pad" style="background:${c}" disabled>${N[i]}</button>`).join('')}</div>`;
+const pads=[...A.querySelectorAll('.pad')],st=t=>{$('#sp').textContent=t};let seq=[],round=0;
+while(round<T){seq.push(Math.floor(Math.random()*4));st('👀 Watch carefully…');pads.forEach(p=>p.disabled=true);await sleep(600);
+for(const i of seq){pads[i].classList.add('lit');await sleep(550);pads[i].classList.remove('lit');await sleep(250);if(!ok())return}
+st(`👆 Your turn! (${seq.length} colour${seq.length>1?'s':''})`);pads.forEach(p=>p.disabled=false);
+const good=await new Promise(res=>{let k=0;pads.forEach((p,i)=>p.onclick=()=>{if(i!==seq[k]){res(false);return}k++;if(k==seq.length)res(true)})});if(!ok())return;
+if(!good){pads.forEach(p=>p.disabled=true);fb('❌ Wrong colour!',0);return done(Math.round(round/T*100),`You remembered ${round} of ${T} rounds.`)}round++;fb(`✅ Round ${round} complete!`,1);await sleep(700)}
+done(100,'Amazing! You completed every round!')}
+async function missing(A,L,done,ok){const n=[5,7,9][L-1];let sc=0;for(let r=0;r<3;r++){const it=pick(EM,n),m=it[Math.floor(Math.random()*n)];
+await ready(A,`<p>Round ${r+1}/3 — remember all ${n} objects:</p><div class="grid g4">${it.map(x=>`<div class="tile">${x}</div>`).join('')}</div>`);if(!ok())return;
+const c=await new Promise(res=>{A.innerHTML=`<p>One object disappeared!</p><div class="grid g4">${sh(it.filter(x=>x!==m)).map(x=>`<div class="tile">${x}</div>`).join('')}</div><p><b>Tap the missing one:</b></p><div class="grid g4">${sh(it).map(x=>`<button class="tile">${x}</button>`).join('')}</div>`;A.querySelectorAll('button').forEach(b=>b.onclick=()=>res(b.textContent))});
+if(!ok())return;if(c===m){sc+=34;fb('✅ Yes, that was missing!',1)}else fb(`❌ The missing object was ${m}`,0);await sleep(1400);if(!ok())return}done(Math.min(100,sc),`You spotted ${Math.round(sc/34)} of 3 missing objects.`)}
+async function shapes(A,L,done,ok){const SH=[['Circle','●'],['Square','■'],['Triangle','▲'],['Star','★'],['Diamond','◆'],['Heart','♥']],CO=['#d93a3f','#2f6bff','#1a8f60','#8a3fd9','#d96a00'],R=6;let sc=0;
+for(let r=0;r<R;r++){const o=pick(SH,[3,4,6][L-1]),t=o[Math.floor(Math.random()*o.length)];
+const c=await new Promise(res=>{A.innerHTML=`<p class="big" style="letter-spacing:0">Tap the <b>${t[0]}</b></p><div class="grid g3">${o.map(s=>`<button class="tile" data-n="${s[0]}" aria-label="${s[0]}" style="color:${CO[Math.floor(Math.random()*5)]}">${s[1]}</button>`).join('')}</div><p class="mut">Question ${r+1} of ${R}</p>`;A.querySelectorAll('button').forEach(b=>b.onclick=()=>res(b.dataset.n))});
+if(!ok())return;if(c===t[0]){sc++;fb('✅ Correct!',1)}else fb(`❌ That was the ${c}. Look for the ${t[0]}.`,0);await sleep(1000);if(!ok())return}done(Math.round(sc/R*100),`${sc} of ${R} shapes correct.`)}
+async function puzzle(A,L,done,ok){const b=[1,2,3,4,5,6,7,8,0],K=[8,30,70][L-1];let z=8,prev=-1,mv=0;
+const nb=i=>[i>2&&i-3,i<6&&i+3,i%3>0&&i-1,i%3<2&&i+1].filter(x=>x!==false);
+for(let k=0;k<K;k++){const c=nb(z).filter(x=>x!==prev),m=c[Math.floor(Math.random()*c.length)];[b[z],b[m]]=[b[m],b[z]];prev=z;z=m}
+const draw=()=>{A.innerHTML=`<div class="grid g3" style="max-width:340px;margin:auto">${b.map((v,i)=>`<button class="tile" data-i="${i}" ${v?'':'style="visibility:hidden"'}>${v||''}</button>`).join('')}</div><p>Moves: <b>${mv}</b></p>`;
+A.querySelectorAll('.tile').forEach(t=>t.onclick=()=>{const i=+t.dataset.i;if(!nb(i).includes(z)){fb('❌ Tap a tile that is next to the empty space.',0);return}[b[i],b[z]]=[b[z],b[i]];z=i;mv++;fb('👍 Nice move',1);draw();
+if(b.every((v,j)=>v==(j+1)%9)){fb('✅ Puzzle solved!',1);done(Math.min(100,Math.max(10,100-Math.max(0,mv-K)*2)),`Solved in ${mv} moves!`)}})};draw()}
+const G={cards:{n:'Memory Card Matching',i:'🃏',d:'Tap two cards to flip them. Find all the matching pairs using as few moves as you can.',f:cards},
+numseq:{n:'Number Sequence',i:'🔢',d:'Memorise the number shown, then type it in. There are 3 rounds and the numbers get longer.',f:numseq},
+pics:{n:'Picture Recall',i:'🖼️',d:'Look at the pictures, press “I’m ready”, then tap every picture you saw among the choices.',f:pics},
+colours:{n:'Colour Pattern',i:'🎨',d:'Watch the colours light up, then tap them in the same order. The pattern grows each round.',f:colours},
+words:{n:'Word Memory',i:'📝',d:'Read the words, press “I’m ready”, then tap the words you saw among the choices.',f:words},
+missing:{n:'Missing Object',i:'🔍',d:'Study the objects. One will disappear — tap the one that is missing. There are 3 rounds.',f:missing},
+shapes:{n:'Shape Recognition',i:'🔷',d:'Tap the shape that is named at the top. There are 6 quick questions.',f:shapes},
+puzzle:{n:'Simple Puzzle',i:'🧩',d:'Slide the tiles into order from 1 to 8, with the empty space last. Tap a tile next to the gap to move it.',f:puzzle}};
+go(me()?'dash':'login');
+</script></body></html>
